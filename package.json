@@ -1,0 +1,138 @@
+{
+  "name": "rem",
+  "publisher": "openonion",
+  "displayName": "REM — Agent Memory",
+  "description": "Search your local REM agent memory notebook and manage ConnectOnion upkeep.",
+  "keywords": [
+    "rem",
+    "agent memory",
+    "ai memory",
+    "context",
+    "connectonion"
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openonion/rem-vscode.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rem",
+          "title": "REM",
+          "icon": "media/rem.svg"
+        }
+      ]
+    },
+    "views": {
+      "rem": [
+        {
+          "id": "rem.notebook",
+          "name": "Notebook"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rem.status",
+        "title": "Status",
+        "category": "REM",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rem.search",
+        "title": "Search notebook",
+        "category": "REM",
+        "icon": "$(search)"
+      },
+      {
+        "command": "rem.show",
+        "title": "Show person/project",
+        "category": "REM"
+      },
+      {
+        "command": "rem.open",
+        "title": "Open notebook in browser",
+        "category": "REM"
+      },
+      {
+        "command": "rem.sources",
+        "title": "Sources",
+        "category": "REM"
+      },
+      {
+        "command": "rem.stop",
+        "title": "Pause upkeep",
+        "category": "REM"
+      },
+      {
+        "command": "rem.start",
+        "title": "Resume upkeep",
+        "category": "REM"
+      },
+      {
+        "command": "rem.copy",
+        "title": "Copy command",
+        "category": "REM",
+        "icon": "$(copy)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rem.status",
+          "when": "view == rem.notebook",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rem.copy",
+          "when": "view == rem.notebook",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rem.copy",
+          "when": "view == rem.notebook && viewItem == command",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --outfile=dist/extension.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}
